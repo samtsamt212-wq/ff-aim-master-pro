@@ -17,10 +17,8 @@ jobs:
           unzip -o ff-aim-master-pro-voltbuild-HARDENED.zip -d .
           ls -la ff-aim-master-pro
 
-      - name: Inject AdMob ads into App.tsx
-        working-directory: ff-aim-master-pro
-        run: |
-          sed -i 's#<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />#<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />\n      <div id="admob-banner-slot" style={{textAlign:"center",padding:"8px"}}><ins className="adsbygoogle" style={{display:"block"}} data-ad-client="ca-app-pub-8852699873" data-ad-slot="4893987572"></ins></div>#' src/App.tsx || echo "App.tsx not found at expected path, skipping"
+      - name: List project structure
+        run: find ff-aim-master-pro -iname "App.tsx" -o -iname "capacitor.config.*"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
