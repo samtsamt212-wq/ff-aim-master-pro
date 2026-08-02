@@ -17,7 +17,7 @@ jobs:
           unzip -o ff-aim-master-pro-voltbuild-HARDENED.zip -d .
           ls -la ff-aim-master-pro
 
-       - name: Inject AdMob banner into App.tsx
+      - name: Inject AdMob banner into App.tsx
         working-directory: ff-aim-master-pro
         run: |
           sed -i 's|<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />|<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />\n      <div style={{textAlign:"center",padding:"8px",background:"#111"}}><a href="https://admob.google.com" style={{color:"#888",fontSize:"12px"}}>Ad Space - AdMob Banner (ca-app-pub-8852699873/4893987572)</a></div>|' src/App.tsx
