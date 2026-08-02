@@ -17,6 +17,9 @@ jobs:
           unzip -o ff-aim-master-pro-voltbuild-HARDENED.zip -d .
           ls -la ff-aim-master-pro
 
+          - name: List project structure
+        run: find ff-aim-master-pro -name "App.tsx" -o -name "capacitor.config.*"
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
