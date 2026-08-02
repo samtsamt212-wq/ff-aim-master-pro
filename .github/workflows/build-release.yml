@@ -20,6 +20,7 @@ jobs:
       - name: List project structure
         run: find ff-aim-master-pro -iname "App.tsx" -o -iname "capacitor.config.*"
 
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
