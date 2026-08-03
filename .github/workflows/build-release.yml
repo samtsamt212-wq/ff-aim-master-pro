@@ -17,19 +17,19 @@ jobs:
           unzip -o ff-aim-master-pro-voltbuild-HARDENED.zip -d .
           ls -la ff-aim-master-pro
 
-      - name: Inject AdMob import into App.tsx
+      - name: Inject AdSense script into index.html
         working-directory: ff-aim-master-pro
         run: |
-          sed -i "s|import React, { useState, useEffect, useCallback } from 'react';|import React, { useState, useEffect, useCallback } from 'react';\nimport { AdMob, BannerAdPosition, BannerAdSize } from '@capacitor-community/admob';|" src/App.tsx
-          echo "--- Verifying import injection ---"
-          grep -n "AdMob" src/App.tsx || echo "Import Injection FAILED"
+          sed -i 's|</head>|<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-app-pub-8852699873" crossorigin="anonymous"></script>\n</head>|' index.html
+          echo "--- Verifying index.html injection ---"
+          grep -A 1 "pagead2" index.html || echo "HTML Injection FAILED"
 
-      - name: Inject AdMob init into App.tsx
+      - name: Inject AdMob banner into App.tsx
         working-directory: ff-aim-master-pro
         run: |
-          sed -i "s|export default function App() {|export default function App() {\n  useEffect(() => {\n    AdMob.initialize().then(() => {\n      AdMob.showBanner({\n        adId: 'ca-app-pub-4548329037993089/4893987572',\n        adSize: BannerAdSize.BANNER,\n        position: BannerAdPosition.BOTTOM_CENTER,\n        isTesting: true,\n      });\n    }).catch((e) => console.error('AdMob init error', e));\n  }, []);|" src/App.tsx
-          echo "--- Verifying init injection ---"
-          grep -n "showBanner" src/App.tsx || echo "Init Injection FAILED"
+          sed -i 's|<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />|<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />\n      <ins className="adsbygoogle" style={{display:"block"}} data-ad-client="ca-app-pub-8852699873" data-ad-slot="4893987572" data-ad-format="auto" data-full-width-responsive="true"></ins>\n      <script dangerouslySetInnerHTML={{__html: "(adsbygoogle = window.adsbygoogle \|\| []).push({});"}} />|' src/App.tsx
+          echo "--- Verifying App.tsx injection ---"
+          grep -A 2 "adsbygoogle" src/App.tsx || echo "App.tsx Injection FAILED"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -46,10 +46,6 @@ jobs:
         working-directory: ff-aim-master-pro
         run: npm install
 
-      - name: Install AdMob plugin
-        working-directory: ff-aim-master-pro
-        run: npm install @capacitor-community/admob
-
       - name: Build web app (يشمل حذف source maps والتشفير)
         working-directory: ff-aim-master-pro
         run: npm run build
@@ -57,22 +53,6 @@ jobs:
       - name: Add Android platform
         working-directory: ff-aim-master-pro
         run: npx cap add android
-
-      - name: Inject AdMob App ID into AndroidManifest.xml
-        working-directory: ff-aim-master-pro
-        run: |
-          sed -i 's|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-8852699873~4548329037993089"/>\n</application>|' android/app/src/main/AndroidManifest.xml
-          echo "--- Verifying manifest injection ---"
-          grep -A 1 "APPLICATION_ID" android/app/src/main/AndroidManifest.xml || echo "Manifest Injection FAILED"
-
-      - name: Update compileSdk version
-        working-directory: ff-aim-master-pro/android
-        run: |
-          find . -name "variables.gradle" -exec sed -i 's/compileSdkVersion = [0-9]*/compileSdkVersion = 35/' {} \;
-          find . -name "build.gradle" -exec sed -i 's/compileSdk [0-9]*/compileSdk 35/' {} \;
-          find . -name "build.gradle" -exec sed -i 's/compileSdkVersion [0-9]*/compileSdkVersion 35/' {} \;
-          echo "--- Verifying compileSdk update ---"
-          grep -r "compileSdk" . || echo "No compileSdk found"
 
       - name: Sync Capacitor
         working-directory: ff-aim-master-pro
