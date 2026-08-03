@@ -23,7 +23,7 @@ jobs:
 
       - name: Install AdMob capacitor plugin
         working-directory: ff-aim-master-pro
-        run: npm install @capacitor-community/admob
+        run: npm install @capacitor-community/admob@5.1.1 --legacy-peer-deps
 
       - name: Inject AdMob code into App.tsx
         working-directory: ff-aim-master-pro
