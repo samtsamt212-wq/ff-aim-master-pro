@@ -40,6 +40,10 @@ jobs:
         working-directory: ff-aim-master-pro
         run: npx cap add android
 
+      - name: Show variables.gradle content
+        working-directory: ff-aim-master-pro/android
+        run: cat variables.gradle
+
       - name: Inject AdMob App ID into AndroidManifest.xml
         working-directory: ff-aim-master-pro
         run: |
