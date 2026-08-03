@@ -16,7 +16,9 @@ jobs:
         run: |
           unzip -o ff-aim-master-pro-voltbuild-HARDENED.zip -d .
           ls -la ff-aim-master-pro
-
+      - name: Show ProModal.tsx content
+        run: cat ff-aim-master-pro/src/components/ProModal.tsx
+        
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
