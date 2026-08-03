@@ -16,8 +16,13 @@ jobs:
         run: |
           unzip -o ff-aim-master-pro-voltbuild-HARDENED.zip -d .
           ls -la ff-aim-master-pro
-      - name: Show ProModal.tsx content
-        run: cat ff-aim-master-pro/src/components/ProModal.tsx
+      - name: Add payment system to ProModal
+        working-directory: ff-aim-master-pro
+        run: |
+          sed -i "s|const handleClaimPro = () => {|const handleClaimPro = () => {\n    const code = prompt(lang === 'ar' ? 'أدخل كود التفعيل (تواصل عبر تيليجرام @Ff_aimmasterpro بعد الدفع):' : 'Enter activation code (contact @Ff_aimmasterpro on Telegram after payment):');\n    if (code !== 'PRO2026') {\n      alert(lang === 'ar' ? 'كود غير صحيح.' : 'Invalid code.');\n      return;\n    }|" src/components/ProModal.tsx
+          echo "--- Verifying injection ---"
+          grep -n "PRO2026" src/components/ProModal.tsx || echo "Injection FAILED"
+      
         
       - name: Setup Node.js
         uses: actions/setup-node@v4
