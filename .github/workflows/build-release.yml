@@ -17,22 +17,6 @@ jobs:
           unzip -o ff-aim-master-pro-voltbuild-HARDENED.zip -d .
           ls -la ff-aim-master-pro
 
-      - name: Install dependencies
-        working-directory: ff-aim-master-pro
-        run: npm install
-
-      - name: Install AdMob capacitor plugin
-        working-directory: ff-aim-master-pro
-        run: npm install @capacitor-community/admob@5.1.1 --legacy-peer-deps
-
-      - name: Inject AdMob code into App.tsx
-        working-directory: ff-aim-master-pro
-        run: |
-          sed -i "s|import React, { useState, useEffect, useCallback } from 'react';|import React, { useState, useEffect, useCallback } from 'react';\nimport { AdMob, BannerAdPosition, BannerAdSize } from '@capacitor-community/admob';|" src/App.tsx
-          sed -i "s|export default function App() {|export default function App() {\n  useEffect(() => {\n    AdMob.initialize().then(() => {\n      AdMob.showBanner({ adId: 'ca-app-pub-4548329037993089/4893987572', adSize: BannerAdSize.BANNER, position: BannerAdPosition.BOTTOM_CENTER, isTesting: true });\n    }).catch((e) => console.error('AdMob error', e));\n  }, []);|" src/App.tsx
-          echo "--- Verifying App.tsx ---"
-          grep -n "AdMob" src/App.tsx || echo "FAILED"
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -44,6 +28,10 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
+      - name: Install dependencies
+        working-directory: ff-aim-master-pro
+        run: npm install
+
       - name: Build web app (يشمل حذف source maps والتشفير)
         working-directory: ff-aim-master-pro
         run: npm run build
@@ -52,43 +40,9 @@ jobs:
         working-directory: ff-aim-master-pro
         run: npx cap add android
 
-      - name: Update compileSdk, targetSdk and minSdk versions
-        working-directory: ff-aim-master-pro/android
-        run: |
-          sed -i "s/compileSdkVersion = 34/compileSdkVersion = 35/" variables.gradle
-          sed -i "s/targetSdkVersion = 34/targetSdkVersion = 35/" variables.gradle
-          sed -i "s/minSdkVersion = 22/minSdkVersion = 23/" variables.gradle
-          echo "--- Verifying update ---"
-          grep -E "compileSdkVersion|targetSdkVersion|minSdkVersion" variables.gradle
-
-      - name: Inject AdMob App ID into AndroidManifest.xml
-        working-directory: ff-aim-master-pro
-        run: |
-          sed -i 's|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-8852699873~4548329037993089"/>\n</application>|' android/app/src/main/AndroidManifest.xml
-          echo "--- Verifying manifest injection ---"
-          grep -A 1 "APPLICATION_ID" android/app/src/main/AndroidManifest.xml || echo "Manifest Injection FAILED"
-
       - name: Sync Capacitor
         working-directory: ff-aim-master-pro
         run: npx cap sync android
-
-      - name: Add AdMob dependency to build.gradle
-        working-directory: ff-aim-master-pro/android
-        run: |
-          sed -i "s|implementation project(':capacitor-cordova-android-plugins')|implementation project(':capacitor-cordova-android-plugins')\n    implementation 'com.google.android.gms:play-services-ads:23.0.0'|" app/build.gradle
-          echo "--- Verifying dependency ---"
-          grep "play-services-ads" app/build.gradle || echo "Dependency Injection FAILED"
-
-      - name: Add Proguard rules for AdMob
-        working-directory: ff-aim-master-pro/android
-        run: |
-          cat >> app/proguard-rules.pro << 'EOF'
-          -keep class com.google.android.gms.ads.** { *; }
-          -keep class com.google.ads.** { *; }
-          -dontwarn com.google.android.gms.ads.**
-          EOF
-          echo "--- Verifying proguard rules ---"
-          tail -5 app/proguard-rules.pro
 
       - name: Decode keystore
         working-directory: ff-aim-master-pro
