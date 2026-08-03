@@ -40,13 +40,23 @@ jobs:
         working-directory: ff-aim-master-pro
         run: npx cap add android
 
+      - name: Inject AdMob App ID into AndroidManifest.xml
+        working-directory: ff-aim-master-pro
+        run: |
+          sed -i 's|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-8852699873~4548329037993089"/>\n</application>|' android/app/src/main/AndroidManifest.xml
+          echo "--- Verifying manifest injection ---"
+          grep -A 1 "APPLICATION_ID" android/app/src/main/AndroidManifest.xml || echo "Manifest Injection FAILED"
+
       - name: Sync Capacitor
         working-directory: ff-aim-master-pro
         run: npx cap sync android
 
-      - name: Show build.gradle content
+      - name: Add AdMob dependency to build.gradle
         working-directory: ff-aim-master-pro/android
-        run: cat app/build.gradle
+        run: |
+          sed -i "s|implementation project(':capacitor-cordova-android-plugins')|implementation project(':capacitor-cordova-android-plugins')\n    implementation 'com.google.android.gms:play-services-ads:23.0.0'|" app/build.gradle
+          echo "--- Verifying dependency ---"
+          grep "play-services-ads" app/build.gradle || echo "Dependency Injection FAILED"
 
       - name: Decode keystore
         working-directory: ff-aim-master-pro
