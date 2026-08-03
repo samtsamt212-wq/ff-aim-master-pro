@@ -17,17 +17,6 @@ jobs:
           unzip -o ff-aim-master-pro-voltbuild-HARDENED.zip -d .
           ls -la ff-aim-master-pro
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '21'
-
       - name: Install dependencies
         working-directory: ff-aim-master-pro
         run: npm install
@@ -43,6 +32,17 @@ jobs:
           sed -i "s|export default function App() {|export default function App() {\n  useEffect(() => {\n    AdMob.initialize().then(() => {\n      AdMob.showBanner({ adId: 'ca-app-pub-4548329037993089/4893987572', adSize: BannerAdSize.BANNER, position: BannerAdPosition.BOTTOM_CENTER, isTesting: true });\n    }).catch((e) => console.error('AdMob error', e));\n  }, []);|" src/App.tsx
           echo "--- Verifying App.tsx ---"
           grep -n "AdMob" src/App.tsx || echo "FAILED"
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
 
       - name: Build web app (يشمل حذف source maps والتشفير)
         working-directory: ff-aim-master-pro
@@ -60,7 +60,7 @@ jobs:
           sed -i "s/minSdkVersion = 22/minSdkVersion = 23/" variables.gradle
           echo "--- Verifying update ---"
           grep -E "compileSdkVersion|targetSdkVersion|minSdkVersion" variables.gradle
-          
+
       - name: Inject AdMob App ID into AndroidManifest.xml
         working-directory: ff-aim-master-pro
         run: |
@@ -78,6 +78,17 @@ jobs:
           sed -i "s|implementation project(':capacitor-cordova-android-plugins')|implementation project(':capacitor-cordova-android-plugins')\n    implementation 'com.google.android.gms:play-services-ads:23.0.0'|" app/build.gradle
           echo "--- Verifying dependency ---"
           grep "play-services-ads" app/build.gradle || echo "Dependency Injection FAILED"
+
+      - name: Add Proguard rules for AdMob
+        working-directory: ff-aim-master-pro/android
+        run: |
+          cat >> app/proguard-rules.pro << 'EOF'
+          -keep class com.google.android.gms.ads.** { *; }
+          -keep class com.google.ads.** { *; }
+          -dontwarn com.google.android.gms.ads.**
+          EOF
+          echo "--- Verifying proguard rules ---"
+          tail -5 app/proguard-rules.pro
 
       - name: Decode keystore
         working-directory: ff-aim-master-pro
