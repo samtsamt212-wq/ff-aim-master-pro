@@ -32,6 +32,18 @@ jobs:
         working-directory: ff-aim-master-pro
         run: npm install
 
+      - name: Install AdMob capacitor plugin
+        working-directory: ff-aim-master-pro
+        run: npm install @capacitor-community/admob
+
+      - name: Inject AdMob code into App.tsx
+        working-directory: ff-aim-master-pro
+        run: |
+          sed -i "s|import React, { useState, useEffect, useCallback } from 'react';|import React, { useState, useEffect, useCallback } from 'react';\nimport { AdMob, BannerAdPosition, BannerAdSize } from '@capacitor-community/admob';|" src/App.tsx
+          sed -i "s|export default function App() {|export default function App() {\n  useEffect(() => {\n    AdMob.initialize().then(() => {\n      AdMob.showBanner({ adId: 'ca-app-pub-4548329037993089/4893987572', adSize: BannerAdSize.BANNER, position: BannerAdPosition.BOTTOM_CENTER, isTesting: true });\n    }).catch((e) => console.error('AdMob error', e));\n  }, []);|" src/App.tsx
+          echo "--- Verifying App.tsx ---"
+          grep -n "AdMob" src/App.tsx || echo "FAILED"
+
       - name: Build web app (يشمل حذف source maps والتشفير)
         working-directory: ff-aim-master-pro
         run: npm run build
@@ -40,10 +52,14 @@ jobs:
         working-directory: ff-aim-master-pro
         run: npx cap add android
 
-      - name: Show variables.gradle content
+      - name: Update compileSdk and targetSdk versions
         working-directory: ff-aim-master-pro/android
-        run: cat variables.gradle
-
+        run: |
+          sed -i "s/compileSdkVersion = 34/compileSdkVersion = 35/" variables.gradle
+          sed -i "s/targetSdkVersion = 34/targetSdkVersion = 35/" variables.gradle
+          echo "--- Verifying update ---"
+          grep -E "compileSdkVersion|targetSdkVersion" variables.gradle
+          
       - name: Inject AdMob App ID into AndroidManifest.xml
         working-directory: ff-aim-master-pro
         run: |
