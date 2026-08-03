@@ -17,13 +17,19 @@ jobs:
           unzip -o ff-aim-master-pro-voltbuild-HARDENED.zip -d .
           ls -la ff-aim-master-pro
 
+      - name: Inject AdSense script into index.html
+        working-directory: ff-aim-master-pro
+        run: |
+          sed -i 's|</head>|<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-app-pub-8852699873" crossorigin="anonymous"></script>\n</head>|' index.html
+          echo "--- Verifying index.html injection ---"
+          grep -A 1 "pagead2" index.html || echo "HTML Injection FAILED"
+
       - name: Inject AdMob banner into App.tsx
         working-directory: ff-aim-master-pro
         run: |
-          sed -i 's|<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />|<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />\n      <div style={{textAlign:"center",padding:"8px",background:"#111"}}><a href="https://admob.google.com" style={{color:"#888",fontSize:"12px"}}>Ad Space - AdMob Banner (ca-app-pub-8852699873/4893987572)</a></div>|' src/App.tsx
-          echo "--- Verifying injection ---"
-          grep -A 2 "Ad Space" src/App.tsx || echo "Injection FAILED - pattern not found"
-
+          sed -i 's|<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />|<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />\n      <ins className="adsbygoogle" style={{display:"block"}} data-ad-client="ca-app-pub-8852699873" data-ad-slot="4893987572" data-ad-format="auto" data-full-width-responsive="true"></ins>|' src/App.tsx
+          echo "--- Verifying App.tsx injection ---"
+          grep -A 2 "adsbygoogle" src/App.tsx || echo "App.tsx Injection FAILED"
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
