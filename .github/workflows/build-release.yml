@@ -52,13 +52,14 @@ jobs:
         working-directory: ff-aim-master-pro
         run: npx cap add android
 
-      - name: Update compileSdk and targetSdk versions
+      - name: Update compileSdk, targetSdk and minSdk versions
         working-directory: ff-aim-master-pro/android
         run: |
           sed -i "s/compileSdkVersion = 34/compileSdkVersion = 35/" variables.gradle
           sed -i "s/targetSdkVersion = 34/targetSdkVersion = 35/" variables.gradle
+          sed -i "s/minSdkVersion = 22/minSdkVersion = 23/" variables.gradle
           echo "--- Verifying update ---"
-          grep -E "compileSdkVersion|targetSdkVersion" variables.gradle
+          grep -E "compileSdkVersion|targetSdkVersion|minSdkVersion" variables.gradle
           
       - name: Inject AdMob App ID into AndroidManifest.xml
         working-directory: ff-aim-master-pro
