@@ -64,8 +64,8 @@ jobs:
           sed -i 's|</application>|    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-8852699873~4548329037993089"/>\n</application>|' android/app/src/main/AndroidManifest.xml
           echo "--- Verifying manifest injection ---"
           grep -A 1 "APPLICATION_ID" android/app/src/main/AndroidManifest.xml || echo "Manifest Injection FAILED"
-          
-          - name: Update compileSdk version
+
+      - name: Update compileSdk version
         working-directory: ff-aim-master-pro/android
         run: |
           find . -name "variables.gradle" -exec sed -i 's/compileSdkVersion = [0-9]*/compileSdkVersion = 35/' {} \;
