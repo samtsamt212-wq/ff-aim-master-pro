@@ -31,6 +31,14 @@ jobs:
           sed -i "s|const handleClaimPro = () => {|const getMonthlyCode = () => {\n    const now = new Date();\n    const mm = String(now.getMonth() + 1).padStart(2, '0');\n    const yy = String(now.getFullYear()).slice(-2);\n    return 'PRO' + mm + yy;\n  };\n\n  const handleClaimPro = () => {\n    const code = prompt(lang === 'ar' ? 'أدخل كود التفعيل:' : 'Enter activation code:');\n    if (code !== getMonthlyCode()) {\n      alert(lang === 'ar' ? 'كود غير صحيح أو منتهي. للدفع أرسل 3 دولار عبر PayPal إلى: ‏‪bdallhbdallhbdallhbdallh116@gmail.com‬‏ ثم تواصل على تيليجرام @Ff_aimmasterpro لاستلام كود هذا الشهر.' : 'Invalid or expired code. To pay, send \$3 via PayPal to: ‏‪bdallhbdallhbdallhbdallh116@gmail.com‬‏ then contact @Ff_aimmasterpro on Telegram to get this month code.');\n      return;\n    }|" src/components/ProModal.tsx
           echo "--- Verifying injection ---"
           grep -n "getMonthlyCode" src/components/ProModal.tsx || echo "Injection FAILED"
+          
+        
+      - name: Add share button to App.tsx
+        working-directory: ff-aim-master-pro
+        run: |
+          sed -i "s|<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />|<Navigation activeTab={activeTab} onTabChange={setActiveTab} lang={lang} />\n      <button onClick={() => { if (navigator.share) { navigator.share({ title: 'Free Fire Aim Master Pro', text: lang === 'ar' ? 'جرب تطبيق تدريب التصويب الأفضل!' : 'Try the best aim training app!', url: 'https://t.me/Ff_aimmasterpro' }); } else { alert(lang === 'ar' ? 'شارك التطبيق مع أصدقائك!' : 'Share this app with your friends!'); } }} style={{position:'fixed', bottom:'20px', right:'20px', zIndex:50, background:'#dc2626', color:'white', border:'none', borderRadius:'50%', width:'56px', height:'56px', fontSize:'24px', boxShadow:'0 4px 12px rgba(0,0,0,0.4)'}}>\ud83d\udce4</button>|" src/App.tsx
+          echo "--- Verifying share button injection ---"
+          grep -n "navigator.share" src/App.tsx || echo "Injection FAILED"
         
       - name: Setup Node.js
         uses: actions/setup-node@v4
