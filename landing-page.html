@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF-Aim Master Pro | أتقن التصويب في فري فاير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0908;
+    --bg-alt: #131110;
+    --panel: #1a1614;
+    --gold: #e8b64a;
+    --gold-bright: #ffd479;
+    --red: #c81e2c;
+    --red-bright: #ff2d3d;
+    --text: #ede7dc;
+    --text-dim: #a89e90;
+    --line: #2a2320;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Tajawal',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--red);color:#fff;}
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  /* Grain / vignette background */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(200,30,44,0.18), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 100% 100%, rgba(232,182,74,0.08), transparent 60%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,9,8,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:68px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;letter-spacing:.5px;}
+  .brand .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--red-bright);
+    box-shadow:0 0 12px var(--red-bright);
+  }
+  .nav-cta{
+    background:linear-gradient(135deg,var(--red-bright),var(--red));
+    color:#fff;font-weight:700;font-size:.9rem;
+    padding:10px 22px;border-radius:6px;
+    box-shadow:0 4px 18px rgba(200,30,44,.35);
+    border:1px solid rgba(255,255,255,.15);
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{
+    position:relative;
+    padding:90px 0 70px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.8rem;font-weight:700;letter-spacing:2px;
+    color:var(--gold-bright);
+    border:1px solid rgba(232,182,74,.35);
+    padding:6px 16px;border-radius:999px;
+    background:rgba(232,182,74,.06);
+    margin-bottom:28px;
+  }
+
+  .reticle{
+    position:relative;
+    width:180px;height:180px;
+    margin:0 auto 34px;
+  }
+  .reticle svg{width:100%;height:100%;}
+  .reticle .ring-outer{
+    transform-origin:90px 90px;
+    animation:spin 18s linear infinite;
+  }
+  .reticle .ring-inner{
+    transform-origin:90px 90px;
+    animation:spin 12s linear infinite reverse;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .reticle .pulse-dot{
+    animation:pulse 1.8s ease-in-out infinite;
+    transform-origin:90px 90px;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;r:5;}
+    50%{opacity:.4;r:8;}
+  }
+
+  h1{
+    font-size:clamp(2.1rem,6vw,3.6rem);
+    font-weight:900;
+    line-height:1.15;
+    margin-bottom:20px;
+    letter-spacing:-.5px;
+  }
+  h1 .accent{
+    background:linear-gradient(90deg,var(--gold-bright),var(--red-bright));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .sub{
+    max-width:560px;margin:0 auto 40px;
+    color:var(--text-dim);
+    font-size:1.08rem;
+    line-height:1.9;
+    font-weight:400;
+  }
+  .hero-ctas{
+    display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--red-bright),var(--red));
+    color:#fff;font-weight:800;font-size:1.02rem;
+    padding:16px 38px;border-radius:8px;
+    box-shadow:0 8px 30px rgba(200,30,44,.4);
+    border:1px solid rgba(255,255,255,.15);
+    display:inline-flex;align-items:center;gap:10px;
+    transition:transform .15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-secondary{
+    background:transparent;
+    color:var(--gold-bright);
+    font-weight:700;font-size:1.02rem;
+    padding:16px 32px;border-radius:8px;
+    border:1px solid rgba(232,182,74,.4);
+    transition:background .15s ease;
+  }
+  .btn-secondary:hover{background:rgba(232,182,74,.08);}
+
+  .hero-note{
+    margin-top:22px;font-size:.82rem;color:var(--text-dim);
+  }
+
+  /* ---------- STATS STRIP ---------- */
+  .stats{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--bg-alt);
+    position:relative;z-index:1;
+  }
+  .stats .wrap{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:20px;padding:36px 24px;
+  }
+  .stat b{
+    display:block;font-size:1.8rem;font-weight:900;
+    color:var(--gold-bright);
+  }
+  .stat span{font-size:.85rem;color:var(--text-dim);}
+  .stat{text-align:center;border-left:1px solid var(--line);}
+  .stat:last-child{border-left:none;}
+
+  /* ---------- SECTIONS ---------- */
+  section{position:relative;z-index:1;padding:90px 0;}
+  .section-head{text-align:center;max-width:600px;margin:0 auto 56px;}
+  .section-head .tag{
+    font-size:.78rem;font-weight:800;letter-spacing:2px;
+    color:var(--red-bright);text-transform:uppercase;
+    display:block;margin-bottom:12px;
+  }
+  .section-head h2{
+    font-size:clamp(1.6rem,4vw,2.3rem);
+    font-weight:900;
+    margin-bottom:14px;
+  }
+  .section-head p{color:var(--text-dim);font-size:1rem;line-height:1.8;}
+
+  /* Features */
+  .features{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+  }
+  .feat{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:30px 24px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .feat:hover{border-color:rgba(232,182,74,.35);transform:translateY(-4px);}
+  .feat .icon{
+    width:46px;height:46px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,rgba(200,30,44,.25),rgba(232,182,74,.15));
+    border:1px solid rgba(232,182,74,.25);
+    font-size:1.3rem;margin-bottom:18px;
+  }
+  .feat h3{font-size:1.08rem;font-weight:800;margin-bottom:10px;}
+  .feat p{color:var(--text-dim);font-size:.92rem;line-height:1.8;}
+
+  /* Pro band */
+  .pro{
+    background:
+      linear-gradient(135deg, rgba(200,30,44,.12), rgba(232,182,74,.06)),
+      var(--panel);
+    border:1px solid rgba(232,182,74,.25);
+    border-radius:20px;
+    padding:56px 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .pro::before{
+    content:"PRO";
+    position:absolute;
+    font-size:11rem;font-weight:900;
+    color:rgba(255,255,255,.02);
+    top:-40px;left:50%;transform:translateX(-50%);
+    letter-spacing:10px;
+    pointer-events:none;
+  }
+  .pro-badge{
+    display:inline-block;
+    background:linear-gradient(135deg,var(--gold-bright),#c8912a);
+    color:#241a05;font-weight:900;font-size:.78rem;letter-spacing:1.5px;
+    padding:7px 18px;border-radius:999px;margin-bottom:22px;
+  }
+  .pro h2{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:900;margin-bottom:16px;}
+  .pro p{color:var(--text-dim);max-width:480px;margin:0 auto 30px;line-height:1.9;}
+  .pro-list{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:12px 26px;
+    margin-bottom:34px;
+  }
+  .pro-list span{
+    font-size:.9rem;color:var(--text);
+    display:flex;align-items:center;gap:8px;
+  }
+  .pro-list span::before{content:"◆";color:var(--gold-bright);font-size:.7rem;}
+
+  /* Download */
+  .download{text-align:center;}
+  .download-box{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:50px 30px;
+    max-width:520px;margin:0 auto;
+  }
+  .download-box .reticle-sm{width:64px;height:64px;margin:0 auto 20px;}
+  .download-box h3{font-size:1.4rem;font-weight:900;margin-bottom:12px;}
+  .download-box p{color:var(--text-dim);margin-bottom:28px;font-size:.95rem;}
+  .steps{
+    text-align:right;
+    display:flex;flex-direction:column;gap:14px;
+    margin-top:30px;
+    border-top:1px solid var(--line);
+    padding-top:26px;
+  }
+  .step{display:flex;gap:12px;align-items:flex-start;font-size:.88rem;color:var(--text-dim);}
+  .step b{
+    flex-shrink:0;
+    width:26px;height:26px;border-radius:50%;
+    background:rgba(200,30,44,.2);
+    border:1px solid rgba(200,30,44,.4);
+    color:var(--gold-bright);
+    display:flex;align-items:center;justify-content:center;
+    font-size:.8rem;font-weight:800;
+  }
+
+  /* Disclaimer */
+  .disclaimer{
+    max-width:700px;margin:60px auto 0;
+    text-align:center;
+    font-size:.78rem;color:var(--text-dim);
+    line-height:1.9;
+    padding:20px 24px;
+    border-top:1px solid var(--line);
+  }
+
+  /* Footer */
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 0;
+    background:var(--bg-alt);
+  }
+  footer .wrap{
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:16px;
+  }
+  footer .brand{font-size:1rem;}
+  footer .links{display:flex;gap:22px;font-size:.88rem;color:var(--text-dim);}
+  footer .links a:hover{color:var(--gold-bright);}
+
+  @media (max-width:760px){
+    .features{grid-template-columns:1fr;}
+    .stats .wrap{grid-template-columns:1fr;gap:24px;}
+    .stat{border-left:none;border-bottom:1px solid var(--line);padding-bottom:20px;}
+    .stat:last-child{border-bottom:none;padding-bottom:0;}
+    footer .wrap{flex-direction:column;text-align:center;}
+  }
+
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> FF-Aim Master Pro</div>
+    <a href="#download" class="nav-cta">حمّل الآن</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">⚡ أداة تدريب مستقلة — غير رسمية</span>
+
+    <div class="reticle" aria-hidden="true">
+      <svg viewBox="0 0 180 180">
+        <circle class="ring-outer" cx="90" cy="90" r="78" fill="none" stroke="#e8b64a" stroke-width="2" stroke-dasharray="4 10"/>
+        <circle class="ring-inner" cx="90" cy="90" r="58" fill="none" stroke="#c81e2c" stroke-width="2"/>
+        <line x1="90" y1="10" x2="90" y2="35" stroke="#ff2d3d" stroke-width="3"/>
+        <line x1="90" y1="145" x2="90" y2="170" stroke="#ff2d3d" stroke-width="3"/>
+        <line x1="10" y1="90" x2="35" y2="90" stroke="#ff2d3d" stroke-width="3"/>
+        <line x1="145" y1="90" x2="170" y2="90" stroke="#ff2d3d" stroke-width="3"/>
+        <circle class="pulse-dot" cx="90" cy="90" r="5" fill="#ff2d3d"/>
+      </svg>
+    </div>
+
+    <h1>درّب <span class="accent">تصويبك</span><br>زي المحترفين</h1>
+    <p class="sub">تطبيق تدريب تفاعلي يساعدك تحسّن دقتك وسرعة رد فعلك في ألعاب الباتل رويال — حساسية مخصصة، إحصائيات دقيقة، وتحديات يومية تبني عادتك بدل ما تعتمد على الحظ.</p>
+
+    <div class="hero-ctas">
+      <a href="#download" class="btn-primary">📲 حمّل التطبيق مجانًا</a>
+      <a href="#features" class="btn-secondary">شوف المميزات</a>
+    </div>
+    <div class="hero-note">مجاني للتحميل · لا يحتاج إنترنت دائم · نسخة Pro اختيارية</div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>+٦</b><span>أوضاع تدريب مختلفة</span></div>
+    <div class="stat"><b>٪١٠٠</b><span>واجهة عربية كاملة</span></div>
+    <div class="stat"><b>٢٤/٧</b><span>تدريب بدون قيود وقت</span></div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">لماذا هذا التطبيق</span>
+      <h2>كل أداة تحتاجها في مكان واحد</h2>
+      <p>مو بس لعبة تدريب — نظام كامل يراقب تقدمك ويوجهك خطوة بخطوة.</p>
+    </div>
+
+    <div class="features">
+      <div class="feat">
+        <div class="icon">🎯</div>
+        <h3>تدريب تفاعلي</h3>
+        <p>أهداف متحركة وثابتة بمستويات صعوبة متدرجة، تحاكي مواقف حقيقية من داخل اللعبة.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">⚙️</div>
+        <h3>حاسبة حساسية</h3>
+        <p>إعدادات مخصصة حسب جهازك، مبنية على بروفايلات جاهزة من لاعبين محترفين.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">📊</div>
+        <h3>إحصائيات دقيقة</h3>
+        <p>نسبة الهيدشوت، سرعة رد الفعل، وتطور أدائك بيانيًا عبر الوقت — بدون تخمين.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🏆</div>
+        <h3>إنجازات ومكافآت</h3>
+        <p>نظام تحفيزي يخليك تستمر بالتدريب اليومي بدل ما توقف بعد أول أسبوع.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">🎬</div>
+        <h3>شروحات فيديو</h3>
+        <p>مكتبة تعليمية مختصرة توضح كل وضع تدريب وكيف تستخدمه بأفضل شكل.</p>
+      </div>
+      <div class="feat">
+        <div class="icon">💾</div>
+        <h3>نسخ احتياطي</h3>
+        <p>إعداداتك وتقدمك محفوظين، تقدر ترجع لهم وقت ما تحتاج بدون ما تضيع شي.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pro">
+  <div class="wrap">
+    <div class="pro">
+      <span class="pro-badge">النسخة الاحترافية</span>
+      <h2>افتح كامل إمكانياتك مع Pro</h2>
+      <p>مميزات إضافية لمن يبي ياخذ التدريب لمستوى أعلى، بسعر رمزي ومرة وحدة شهريًا.</p>
+      <div class="pro-list">
+        <span>حساسية AI مخصصة لكل الأجهزة</span>
+        <span>تخطيطات HUD مخصصة (٢، ٣، ٤ أصابع)</span>
+        <span>تصميم مؤشر تصويب مخصص</span>
+        <span>أولوية دعم على مدار الساعة</span>
+      </div>
+      <a href="#download" class="btn-primary">جرّب Pro الآن</a>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="download">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">التحميل</span>
+      <h2>جاهز تبدأ التدريب؟</h2>
+    </div>
+
+    <div class="download-box">
+      <div class="reticle-sm" aria-hidden="true">
+        <svg viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="78" fill="none" stroke="#e8b64a" stroke-width="3" stroke-dasharray="4 10"/>
+          <circle cx="90" cy="90" r="58" fill="none" stroke="#c81e2c" stroke-width="3"/>
+          <circle cx="90" cy="90" r="6" fill="#ff2d3d"/>
+        </svg>
+      </div>
+      <h3>FF-Aim Master Pro</h3>
+      <p>حمّل ملف APK مباشرة وثبّته على جهازك — مجاني بالكامل.</p>
+      <a href="https://www.mediafire.com/file/gtivi74pq8wp90u/app-release.apk/file" class="btn-primary" style="width:100%;justify-content:center;">📥 تحميل التطبيق (APK)</a>
+
+      <div class="steps">
+        <div class="step"><b>١</b> اضغط زر التحميل أعلاه وانتظر تحميل الملف.</div>
+        <div class="step"><b>٢</b> افتح الملف بعد التحميل واسمح بالتثبيت من مصادر خارجية إذا طُلب منك.</div>
+        <div class="step"><b>٣</b> اضغط "تثبيت" وانتظر لحظات، والتطبيق جاهز للاستخدام.</div>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      هذا التطبيق أداة تدريب مستقلة وغير رسمية، وغير تابع أو مرتبط بشركة Garena أو لعبة Free Fire الرسمية.
+      جميع الحقوق والعلامات التجارية الخاصة بـ Free Fire محفوظة لأصحابها الأصليين.
+      هذا التطبيق لا يتصل بخوادم اللعبة ولا يعدّل أي ملفات خاصة بها.
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> FF-Aim Master Pro</div>
+    <div class="links">
+      <a href="https://t.me/Ff_aimmasterpro" target="_blank" rel="noopener">تيليجرام</a>
+      <a href="#download">تحميل التطبيق</a>
+      <a href="#pro">نسخة Pro</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
