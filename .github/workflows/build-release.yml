@@ -17,11 +17,12 @@ jobs:
           unzip -o ff-aim-master-pro-voltbuild-HARDENED.zip -d .
           ls -la ff-aim-master-pro
       
-      - name: Copy custom icon
+      - name: Copy custom icon and splash
         run: |
           mkdir -p ff-aim-master-pro/resources
           cp icon.png ff-aim-master-pro/resources/icon.png
-          echo "--- Verifying icon copy ---"
+          cp icon.png ff-aim-master-pro/resources/splash.png
+          echo "--- Verifying files ---"
           ls -la ff-aim-master-pro/resources/
           
       - name: Add payment system to ProModal
@@ -54,12 +55,11 @@ jobs:
         working-directory: ff-aim-master-pro
         run: npx cap add android
         
-      - name: Generate app icons
+      - - name: Generate app icons and splash screen
         working-directory: ff-aim-master-pro
         run: |
           npm install -g @capacitor/assets
-          npx capacitor-assets generate --android --iconBackgroundColor '#0a0a0a' --iconBackgroundColorDark '#0a0a0a'
-
+          npx capacitor-assets generate --android --iconBackgroundColor '#0a0a0a' --iconBackgroundColorDark '#0a0a0a' --splashBackgroundColor '#0a0a0a' --splashBackgroundColorDark '#0a0a0a'
       - name: Sync Capacitor
         working-directory: ff-aim-master-pro
         run: npx cap sync android
